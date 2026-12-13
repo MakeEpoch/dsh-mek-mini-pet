@@ -21,7 +21,7 @@
 
 无需构建，可复制 `src/` 到 Web 静态资源目录，通过 `<script type="module">` 导入。必须通过 HTTP(S) 访问，不能直接双击 HTML。浏览器需支持 Custom Elements、Shadow DOM、ES Modules、Pointer Events 和 AbortController。
 
-也可运行 `npm pack`，在宿主中 `npm install /absolute/path/dsh-mek-mini-pet-0.4.4.tgz`，然后：
+也可运行 `npm pack`，在宿主中 `npm install /absolute/path/dsh-mek-mini-pet-0.4.5.tgz`，然后：
 
 ```js
 import { createPet } from 'dsh-mek-mini-pet/web';

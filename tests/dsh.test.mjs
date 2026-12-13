@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { watchSessions } from '../dsh/sessions.js';
+import { sessionStatuses, watchSessions } from '../dsh/sessions.js';
+
+test('DSH 0.3 resolves the separate status service before touching the legacy property', () => {
+  const statuses = observable(new Map());
+  const uiSession = { get sessionStatus() { throw new Error('access without inject'); } };
+  assert.equal(sessionStatuses({
+    uiSession, get: name => name === 'uiSession.sessionStatus' ? statuses : undefined,
+  }), statuses);
+  assert.equal(sessionStatuses({ uiSession: { sessionStatus: statuses }, get: () => undefined }), statuses);
+});
 function observable(value) {
   const listeners = new Set();
   return { getSnapshot: () => value, subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },

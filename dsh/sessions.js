@@ -1,3 +1,9 @@
+// DSH 0.3 provides this as a separate service required by uiWorkspace.
+// Older clients expose the observable directly on uiSession.
+export function sessionStatuses(ctx) {
+  return ctx.get?.('uiSession.sessionStatus') ?? ctx.uiSession.sessionStatus;
+}
+
 /** Read existing public Client sources only; never retain/open history or call a model. */
 export function watchSessions({ sessions, statuses, publish, onError }) {
   const bound = new Map(), previous = new Map(), reminders = new Set(), acknowledged = new Set(), messageRevisions = new Map();

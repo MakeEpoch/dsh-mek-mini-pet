@@ -1,5 +1,5 @@
 import { createPet } from '../src/index.js';
-import { watchSessions } from './sessions.js';
+import { sessionStatuses, watchSessions } from './sessions.js';
 import { createIsolation } from './isolation.js';
 
 export const inject = ['sessions', 'uiSession', 'uiWorkspace'];
@@ -152,7 +152,7 @@ export function apply(ctx) {
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sidebar-collapsed'] });
     addEventListener('resize', refresh);
     scope.own(() => removeEventListener('resize', refresh));
-    watcher = watchSessions({ sessions: ctx.sessions, statuses: ctx.uiSession.sessionStatus,
+    watcher = watchSessions({ sessions: ctx.sessions, statuses: sessionStatuses(ctx),
       onError: error => scope.fail('session subscription', error), publish(tasks) {
         const next = new Map(tasks.map(task => [task.id, JSON.stringify(task)]));
         for (const id of current.keys()) if (!next.has(id)) pet.removeTask(id);
