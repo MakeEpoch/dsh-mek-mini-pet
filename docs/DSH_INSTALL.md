@@ -2,7 +2,7 @@
 
 项目目录：`.`。父目录 `dsh/` 用于放多个独立插件。
 
-本插件当前版本 0.4.5，兼容 DSH `>=0.2.1-rc.2 <0.4.0-0`。它包含 Cordis Host 空入口、bundle patch、`dsh.client` 清单及已构建的 `lib/client.js`，无需改 dsh 的官方源码。
+本插件当前版本 0.4.6，兼容 DSH `>=0.2.1-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`。它包含 Cordis Host 空入口、bundle patch、`dsh.client` 清单及已构建的 `lib/client.js`，无需改 dsh 的官方源码。
 
 ## 安装到当前 Web profile
 

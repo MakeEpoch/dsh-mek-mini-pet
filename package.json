@@ -1,6 +1,6 @@
 {
   "name": "dsh-mek-mini-pet",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "小音与豆沙 · DSH 会话宠物和角色设置",
   "type": "module",
   "main": "./dsh/index.js",
@@ -59,7 +59,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0"
   },
   "devDependencies": {
     "esbuild": "0.25.12"
